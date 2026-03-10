@@ -1,0 +1,35 @@
+<h1>Cadastrar Curso</h1>
+<form action="/curso/" method="post">{% csrf_token %}
+   <h2>Nome do Curso:</h2>
+   <input type="text" name="curso">
+   <br><h2>Nome do Coordenador:</h2>
+   <br><input type="text" name="coordenador">
+   <br><h2>Tempo de Curso:</h2>
+   <br><input type="text" name="tempo">
+   <br><input type="submit" value="salvar">
+   <br><a href="http://127.0.0.1:8000/">Voltar para página inical</a>
+   <br>
+   <br>
+   <table class="table" border="1" cellspacing="1" cellpading="8">
+       <thead>
+           <tr>
+               <th scope="col">Nome do Curso</th>
+               <th scope="col">Coordenador</th>
+               <th scope="col">Tempo de Curso</th>
+               <th scope="col">Deletar</th>
+           </tr>
+       </thead>
+       <tbody>
+           {%for i in curso%}
+               <tr>
+               <td>{{ i.curso }}</td>
+               <td>{{ i.coordenador }}</td>
+               <td>{{ i.tempo }}</td>
+               <td>
+                   <a href="/deletarCurso/{{i.id}}" class="btn btn-danger">Deletar</a>
+               </td>
+           {%endfor%}
+               </tr>
+       </tbody>
+   </table>
+</form>

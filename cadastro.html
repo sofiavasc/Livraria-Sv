@@ -1,0 +1,37 @@
+<h1> Cadastro </h1>
+
+
+<form action="/cadastro/" method="post">{% csrf_token %}
+   <h2>Nome: </h2>
+   <input type="text" name="nome">
+   <h2>Idade: </h2>
+   <input type="number" name="idade">
+   <h2>E-mail: </h2>
+   <input type="email" name="email">
+   <br><input type="submit" value="salvar">
+   <br><a href="http://127.0.0.1:8000/">Voltar para página inical</a>
+   <br>
+   <br>
+   <table class="table" border="1" cellspacing="1" cellpading="8">
+       <thead>
+           <tr>
+               <th scope="col">Nome</th>
+               <th scope="col">Idade</th>
+               <th scope="col">Email</th>
+               <th scope="col">Deletar</th>
+           </tr>
+       </thead>
+       <tbody>
+           {%for i in usuario%}
+               <tr>
+               <td>{{ i.nome }}</td>
+               <td>{{ i.idade }}</td>
+               <td>{{ i.email }}</td>
+               <td>
+                   <a href="/deletar/{{i.id}}" class="btn btn-danger">Deletar</a>
+               </td>
+           {%endfor%}
+               </tr>
+       </tbody>
+   </table>
+</form>

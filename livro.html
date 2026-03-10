@@ -1,0 +1,35 @@
+<h1><i>Cadastrando Livros</i></h1>
+
+<form action="/livro/" method="post">{% csrf_token %}
+   <h2>Título do Livro:</h2>
+   <input type="text" name="titulo">
+   <br><h2>Nome do Autor:</h2>
+   <br><input type="text" name="autor">
+   <br><h2>Preço do livro:</h2>
+   <br><input type="text" name="preco">
+   <br><input type="submit" value="salvar">
+   <br><a href="http://127.0.0.1:8000/">Voltar para página inical</a>
+   <br>
+   <br>
+   <table class="table" border="1" cellspacing="1" cellpading="8">
+       <thead>
+           <tr>
+               <th>Título:</th>
+               <th>Autor:</th>
+               <th>Preço:</th>
+           </tr>
+       </thead>
+       <tbody>
+           {% for i in livros %}
+           <tr>
+               <td>{{ i.titulo }}</td>
+               <td>{{ i.autor }}</td>
+               <td>{{ i.preco }}</td>
+               <td>
+                   <a href="/deletarLivros/{{i.id}}" class="btn btn-danger">Deletar</a>
+               </td>
+           </tr>
+           {% endfor %}
+       </tbody>
+   </table>
+</form>
